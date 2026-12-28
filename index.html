@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>초이스쥬얼리 · 18K 금반지 중량×호수 실착 도감</title>
+<meta name="description" content="평반지·엥게이지 중량별, 호수별, 색상별 실제 고객 착용샷을 한눈에 비교해 보세요.">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --ink: #1c1917;
+    --muted: #78716c;
+    --line: #e7e5e4;
+    --gold: #a67c37;
+    --gold-soft: #fdf8ee;
+    --gold-border: #ebd7b0;
+    --eng: #6d4c91;
+    --flat: #1c1917;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.45;
+  }
+
+  /* Header */
+  .hero {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 16px 14px;
+    text-align: center;
+  }
+  .brand {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero .sub {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Sticky controls */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+  }
+  .controls-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .design-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .dtab {
+    background: #f5f5f4;
+    border: 1px solid #d6d3d1;
+    color: #44403c;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .dtab.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .view-switch {
+    display: flex;
+    gap: 4px;
+    background: #f5f5f4;
+    padding: 3px;
+    border-radius: 8px;
+  }
+  .vbtn {
+    background: transparent;
+    border: 0;
+    color: #57534e;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .vbtn.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid #f5f5f4;
+  }
+  .fgroup {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .flabel {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 2px;
+    white-space: nowrap;
+  }
+  .chip {
+    background: #fff;
+    border: 1px solid #d6d3d1;
+    color: #44403c;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .12s;
+  }
+  .chip.active {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  .chip:hover { border-color: var(--gold); }
+  .size-input {
+    width: 68px;
+    padding: 5px 8px;
+    border: 1px solid #a8a29e;
+    border-radius: 7px;
+    font-size: 13px;
+    text-align: center;
+    font-family: inherit;
+    background: #fff;
+  }
+  .size-input:focus { outline: none; border-color: var(--gold); }
+  .chk {
+    font-size: 12px;
+    color: #57534e;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-reset {
+    background: #f5f5f4;
+    border: 1px solid #d6d3d1;
+    color: #57534e;
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-left: auto;
+  }
+  .btn-reset:hover { background: #e7e5e4; }
+
+  /* Main */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+  .summary-bar {
+    font-size: 12.5px;
+    color: #57534e;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .empty {
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 48px 20px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+
+  /* Weight sections */
+  .w-section { margin-bottom: 26px; }
+  .w-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .w-header h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  .w-count { font-size: 12.5px; color: var(--gold); font-weight: 700; }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 18px; }
+    .photo-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .pbody { padding: 8px 9px !important; }
+    .ptag { font-size: 11px !important; padding: 2px 5px !important; }
+    .ptext { font-size: 11.5px !important; -webkit-line-clamp: 2 !important; }
+    .btn-reset { margin-left: 0; }
+  }
+
+  .pcard {
+    background: var(--card);
+    border-radius: 11px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 3px rgba(0,0,0,.03);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .pcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,.07);
+  }
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #f5f5f4;
+    overflow: hidden;
+  }
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .25s;
+  }
+  .pcard:hover .thumb-wrap img { transform: scale(1.03); }
+  .design-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    background: rgba(28, 25, 23, .82);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .design-badge.eng { background: rgba(109, 76, 145, .88); }
+  .photo-badge {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    background: rgba(15, 23, 42, .72);
+    color: #fff;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .color-dot {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.92);
+    color: #44403c;
+    border: 1px solid rgba(0,0,0,.08);
+  }
+  .color-dot.pink { color: #b45368; }
+  .color-dot.white { color: #475569; }
+  .color-dot.yellow { color: #9a6b24; }
+
+  .pbody {
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+  .ptag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5c4318;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: 6px;
+    padding: 3px 7px;
+    display: inline-block;
+    word-break: keep-all;
+  }
+  .pmeta {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .stars { color: #d97706; letter-spacing: -1px; }
+  .ptext {
+    font-size: 12px;
+    color: #44403c;
+    line-height: 1.48;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-wrap;
+  }
+
+  /* Matrix */
+  .matrix-wrap {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    padding: 12px;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 640px;
+  }
+  table.matrix th, table.matrix td {
+    border: 1px solid var(--line);
+    padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.matrix th { background: #faf8f5; color: #44403c; font-weight: 700; }
+  table.matrix th.row-h { width: 78px; background: #f5f5f4; font-size: 13px; }
+  .mcell { cursor: pointer; transition: background .15s; }
+  .mcell:hover { background: var(--gold-soft); }
+  .mcell.empty-c { color: #d6d3d1; cursor: default; }
+  .mcell.empty-c:hover { background: transparent; }
+  .mcnt {
+    display: inline-block;
+    background: var(--gold-soft);
+    color: var(--gold);
+    border: 1px solid var(--gold-border);
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+  .mthumbs { display: flex; gap: 3px; justify-content: center; margin-top: 5px; flex-wrap: wrap; }
+  .mthumbs img { width: 38px; height: 38px; object-fit: cover; border-radius: 5px; border: 1px solid var(--line); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 10, 9, .88);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 880px;
+    width: 100%;
+    max-height: 92vh;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+  }
+  @media (max-width: 740px) {
+    .lb-inner {
+      grid-template-columns: 1fr;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .lb-img-box { min-height: 280px !important; }
+    .lb-img-box img { max-height: 55vh !important; }
+  }
+  .lb-img-box {
+    background: #0c0a09;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 380px;
+    touch-action: pan-y;
+  }
+  .lb-img-box img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    user-select: none;
+  }
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,.88);
+    border: 0;
+    border-radius: 999px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .lb-prev { left: 10px; }
+  .lb-next { right: 10px; }
+  .lb-counter {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,.6);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .lb-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+  }
+  .lb-close {
+    align-self: flex-end;
+    background: #f5f5f4;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .lb-text {
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    background: #faf8f5;
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    color: #292524;
+  }
+  .lb-thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lb-thumbs img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 7px;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .lb-thumbs img.active { border-color: var(--gold); }
+
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 16px 36px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">CHOICE JEWELRY</div>
+  <h1>18K 금반지 중량 × 호수 실착 도감</h1>
+  <div class="sub">원하는 디자인과 내 호수를 입력해 중량별 실제 착용감을 바로 비교해 보세요</div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="top-bar">
+      <div class="design-tabs" id="design-tabs"></div>
+      <div class="view-switch">
+        <button class="vbtn active" data-view="grouped" onclick="setView('grouped')">중량별 비교</button>
+        <button class="vbtn" data-view="matrix" onclick="setView('matrix')">중량×호수 표</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="fgroup">
+        <span class="flabel">호수 검색</span>
+        <input type="number" inputmode="decimal" step="0.5" min="1" max="35" id="size-input" class="size-input" placeholder="예: 14" oninput="onSizeInput()">
+        <label class="chk"><input type="checkbox" id="size-nearby" checked onchange="render()"> ±1호 포함</label>
+      </div>
+
+      <div class="fgroup" id="size-buckets">
+        <span class="flabel">호수대</span>
+      </div>
+
+      <div class="fgroup" id="color-chips">
+        <span class="flabel">색상</span>
+      </div>
+
+      <div class="fgroup" id="weight-chips">
+        <span class="flabel">중량</span>
+      </div>
+
+      <button class="btn-reset" onclick="resetFilters()">초기화</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="summary-bar">
+    <div id="summary-text">착용샷을 불러오는 중...</div>
+    <div style="font-size:11.5px;color:#78716c">사진을 누르면 크게 확대됩니다</div>
+  </div>
+  <div id="content"></div>
+</main>
+
+<footer>
+  <div><b>초이스쥬얼리</b> 실제 구매 고객님들의 소중한 포토리뷰 착용샷 모음입니다.</div>
+  <div>본인 리뷰 사진의 게시 중단을 원하시는 경우 스마트스토어 톡톡으로 말씀해 주시면 즉시 삭제해 드리겠습니다.</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-inner">
+    <div class="lb-img-box" id="lb-img-box">
+      <button class="lb-nav lb-prev" id="lb-prev" onclick="stepLbImg(-1)">‹</button>
+      <img id="lb-img" src="" referrerpolicy="no-referrer" alt="착용샷 확대">
+      <button class="lb-nav lb-next" id="lb-next" onclick="stepLbImg(1)">›</button>
+      <div class="lb-counter" id="lb-counter" style="display:none"></div>
+    </div>
+    <div class="lb-info">
+      <button class="lb-close" onclick="closeLightbox()">닫기 ✕</button>
+      <div><span class="ptag" id="lb-tag"></span></div>
+      <div class="pmeta" id="lb-meta"></div>
+      <div class="lb-text" id="lb-text"></div>
+      <div class="lb-thumbs" id="lb-thumbs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WEIGHT_ORDER = ['1푼', '2푼', '3푼', '5푼', '8푼', '1돈', '1.5돈', '2돈', '3돈', '미상'];
+const COLOR_ORDER = ['옐로골드', '핑크골드', '화이트골드'];
+const SIZE_BUCKETS = [
+  { key: 'all', label: '전체', min: 0, max: 999 },
+  { key: '1-6', label: '1~6호(애끼)', min: 1, max: 6.5 },
+  { key: '7-11', label: '7~11호', min: 7, max: 11.5 },
+  { key: '12-15', label: '12~15호', min: 12, max: 15.5 },
+  { key: '16-20', label: '16~20호', min: 16, max: 20.5 },
+  { key: '21+', label: '21호+', min: 21, max: 999 },
+];
+
+let allItems = [];
+let curDesign = '평반지';
+let curView = 'grouped';
+let curBucket = 'all';
+let curColor = 'ALL';
+let selectedWeights = new Set();
+
+let lbItem = null;
+let lbIdx = 0;
+let touchStartX = 0;
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function init() {
+  try {
+    const res = await fetch('./data.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    allItems = data.items || [];
+    renderDesignTabs();
+    renderSizeBuckets();
+    renderColorChips();
+    render();
+  } catch (err) {
+    document.getElementById('content').innerHTML =
+      '<div class="empty">착용샷 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
+  }
+}
+
+function renderDesignTabs() {
+  const counts = { '전체': allItems.length, '평반지': 0, '엥게이지': 0, '기타': 0 };
+  allItems.forEach(it => {
+    if (it.design === '평반지') counts['평반지']++;
+    else if (it.design === '엥게이지') counts['엥게이지']++;
+    else counts['기타']++;
+  });
+  const tabs = [
+    { key: '평반지', label: `평반지 (${counts['평반지']})` },
+    { key: '엥게이지', label: `엥게이지 (${counts['엥게이지']})` },
+    { key: '전체', label: `전체 (${counts['전체']})` },
+  ];
+  if (counts['기타'] > 0) tabs.push({ key: '기타', label: `기타 (${counts['기타']})` });
+  document.getElementById('design-tabs').innerHTML = tabs.map(t =>
+    `<button class="dtab ${curDesign === t.key ? 'active' : ''}" onclick="setDesign('${t.key}')">${esc(t.label)}</button>`
+  ).join('');
+}
+
+function renderSizeBuckets() {
+  const wrap = document.getElementById('size-buckets');
+  wrap.innerHTML = '<span class="flabel">호수대</span>' + SIZE_BUCKETS.map(b =>
+    `<button class="chip ${curBucket === b.key ? 'active' : ''}" onclick="setBucket('${b.key}')">${esc(b.label)}</button>`
+  ).join('');
+}
+
+function renderColorChips() {
+  const wrap = document.getElementById('color-chips');
+  let html = '<span class="flabel">색상</span>';
+  html += `<button class="chip ${curColor === 'ALL' ? 'active' : ''}" onclick="setColor('ALL')">전체</button>`;
+  COLOR_ORDER.forEach(c => {
+    html += `<button class="chip ${curColor === c ? 'active' : ''}" onclick="setColor('${c}')">${esc(c)}</button>`;
+  });
+  wrap.innerHTML = html;
+}
+
+function setDesign(d) {
+  curDesign = d;
+  renderDesignTabs();
+  render();
+}
+
+function setView(v) {
+  curView = v;
+  document.querySelectorAll('.vbtn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  render();
+}
+
+function setBucket(b) {
+  curBucket = b;
+  if (b !== 'all') document.getElementById('size-input').value = '';
+  renderSizeBuckets();
+  render();
+}
+
+function setColor(c) {
+  curColor = c;
+  renderColorChips();
+  render();
+}
+
+function onSizeInput() {
+  const val = document.getElementById('size-input').value.trim();
+  if (val) {
+    curBucket = 'all';
+    renderSizeBuckets();
+  }
+  render();
+}
+
+function toggleWeight(w) {
+  if (w === 'ALL') {
+    selectedWeights.clear();
+  } else {
+    if (selectedWeights.has(w)) selectedWeights.delete(w);
+    else selectedWeights.add(w);
+  }
+  render();
+}
+
+function resetFilters() {
+  document.getElementById('size-input').value = '';
+  document.getElementById('size-nearby').checked = true;
+  curBucket = 'all';
+  curColor = 'ALL';
+  selectedWeights.clear();
+  renderSizeBuckets();
+  renderColorChips();
+  render();
+}
+
+function matchesDesign(it) {
+  if (curDesign === '전체') return true;
+  if (curDesign === '기타') return it.design !== '평반지' && it.design !== '엥게이지';
+  return it.design === curDesign;
+}
+
+function matchesColor(it) {
+  if (curColor === 'ALL') return true;
+  return (it.color || '옐로골드') === curColor;
+}
+
+function matchesSize(it) {
+  const rawVal = document.getElementById('size-input').value.trim();
+  const nums = it.sizeNums || [];
+  if (rawVal) {
+    const target = parseFloat(rawVal);
+    if (!isNaN(target)) {
+      const tol = document.getElementById('size-nearby').checked ? 1.0 : 0.0;
+      return nums.some(n => Math.abs(n - target) <= tol + 0.001);
+    }
+  }
+  if (curBucket !== 'all') {
+    const b = SIZE_BUCKETS.find(x => x.key === curBucket);
+    if (b) return nums.some(n => n >= b.min && n <= b.max);
+  }
+  return true;
+}
+
+function renderWeightChips(baseList) {
+  const counts = {};
+  baseList.forEach(it => { counts[it.weight] = (counts[it.weight] || 0) + 1; });
+  const wrap = document.getElementById('weight-chips');
+  let html = '<span class="flabel">중량</span>';
+  html += `<button class="chip ${selectedWeights.size === 0 ? 'active' : ''}" onclick="toggleWeight('ALL')">전체 (${baseList.length})</button>`;
+  WEIGHT_ORDER.forEach(w => {
+    const c = counts[w] || 0;
+    if (c === 0 && !selectedWeights.has(w)) return;
+    html += `<button class="chip ${selectedWeights.has(w) ? 'active' : ''}" onclick="toggleWeight('${w}')">${esc(w)} (${c})</button>`;
+  });
+  wrap.innerHTML = html;
+}
+
+function render() {
+  const baseList = allItems.filter(it => matchesDesign(it) && matchesColor(it) && matchesSize(it));
+  renderWeightChips(baseList);
+
+  const filtered = selectedWeights.size === 0
+    ? baseList
+    : baseList.filter(it => selectedWeights.has(it.weight));
+
+  const sizeVal = document.getElementById('size-input').value.trim();
+  const nearby = document.getElementById('size-nearby').checked;
+  let desc = `<b>${esc(curDesign)}</b>`;
+  if (curColor !== 'ALL') desc += ` · <b>${esc(curColor)}</b>`;
+  if (sizeVal) desc += ` · <b>${esc(sizeVal)}호${nearby ? ' (±1호)' : ''}</b>`;
+  else if (curBucket !== 'all') desc += ` · <b>${esc(SIZE_BUCKETS.find(x => x.key === curBucket).label)}</b>`;
+  if (selectedWeights.size > 0) desc += ` · <b>${esc([...selectedWeights].join(', '))}</b>`;
+  desc += ` — 총 <b>${filtered.length}건</b>`;
+  document.getElementById('summary-text').innerHTML = desc;
+
+  const container = document.getElementById('content');
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty">조건에 맞는 착용샷이 없습니다.<br>±1호 포함을 켜거나 호수·색상 필터를 넓혀 보세요.</div>';
+    return;
+  }
+
+  if (curView === 'matrix') {
+    renderMatrix(container, baseList);
+  } else {
+    renderGrouped(container, filtered);
+  }
+}
+
+function colorBadgeClass(color) {
+  if (color === '핑크골드') return 'pink';
+  if (color === '화이트골드') return 'white';
+  return 'yellow';
+}
+
+function renderGrouped(container, items) {
+  const byWeight = {};
+  items.forEach(it => {
+    if (!byWeight[it.weight]) byWeight[it.weight] = [];
+    byWeight[it.weight].push(it);
+  });
+
+  const weightsPresent = WEIGHT_ORDER.filter(w => byWeight[w] && byWeight[w].length);
+  container.innerHTML = weightsPresent.map(w => {
+    const list = byWeight[w];
+    const cards = list.map(it => {
+      const firstImg = it.imageUrls[0];
+      const imgCnt = it.imageUrls.length;
+      const isEng = it.design === '엥게이지';
+      const color = it.color || '옐로골드';
+      return `
+        <article class="pcard" onclick="openLightbox('${esc(it.id)}')">
+          <div class="thumb-wrap">
+            <img src="${esc(firstImg)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(it.productTag)}">
+            <span class="design-badge ${isEng ? 'eng' : ''}">${esc(it.design)}</span>
+            ${imgCnt > 1 ? `<span class="photo-badge">+${imgCnt}장</span>` : ''}
+            <span class="color-dot ${colorBadgeClass(color)}">${esc(color)}</span>
+          </div>
+          <div class="pbody">
+            <div><span class="ptag">${esc(it.productTag)}</span></div>
+            <div class="pmeta">
+              <span class="stars">${'★'.repeat(it.rating || 5)}</span>
+              <span>${esc(it.createdAt)}</span>
+            </div>
+            <div class="ptext">${esc(it.reviewText)}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return `
+      <section class="w-section">
+        <div class="w-header">
+          <h2>${esc(w)}</h2>
+          <span class="w-count">${list.length}건</span>
+        </div>
+        <div class="photo-grid">${cards}</div>
+      </section>
+    `;
+  }).join('');
+}
+
+function renderMatrix(container, items) {
+  const buckets = SIZE_BUCKETS.filter(b => b.key !== 'all');
+  const weightsPresent = WEIGHT_ORDER.filter(w => items.some(it => it.weight === w));
+
+  let html = '<div class="matrix-wrap"><table class="matrix"><thead><tr><th class="row-h">중량 \\ 호수</th>';
+  buckets.forEach(b => { html += `<th>${esc(b.label)}</th>`; });
+  html += '</tr></thead><tbody>';
+
+  weightsPresent.forEach(w => {
+    html += `<tr><th class="row-h">${esc(w)}</th>`;
+    buckets.forEach(b => {
+      const cellItems = items.filter(it =>
+        it.weight === w && (it.sizeNums || []).some(n => n >= b.min && n <= b.max)
+      );
+      if (!cellItems.length) {
+        html += '<td class="mcell empty-c">-</td>';
+      } else {
+        const thumbs = cellItems.slice(0, 3).map(it =>
+          `<img src="${esc(it.imageUrls[0])}" loading="lazy" referrerpolicy="no-referrer" alt="">`
+        ).join('');
+        html += `
+          <td class="mcell" onclick="drillDown('${esc(w)}', '${esc(b.key)}')">
+            <span class="mcnt">${cellItems.length}건</span>
+            <div class="mthumbs">${thumbs}</div>
+          </td>
+        `;
+      }
+    });
+    html += '</tr>';
+  });
+
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function drillDown(weight, bucketKey) {
+  selectedWeights = new Set([weight]);
+  curBucket = bucketKey;
+  document.getElementById('size-input').value = '';
+  renderSizeBuckets();
+  setView('grouped');
+}
+
+function openLightbox(id) {
+  lbItem = allItems.find(x => String(x.id) === String(id));
+  if (!lbItem || !lbItem.imageUrls.length) return;
+  lbIdx = 0;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateLightbox() {
+  if (!lbItem) return;
+  const imgs = lbItem.imageUrls;
+  const url = imgs[lbIdx] || imgs[0];
+  document.getElementById('lb-img').src = url;
+  document.getElementById('lb-tag').textContent = lbItem.productTag;
+  document.getElementById('lb-meta').innerHTML =
+    `<span class="stars">${'★'.repeat(lbItem.rating || 5)}</span><span>${esc(lbItem.createdAt)}</span>`;
+  document.getElementById('lb-text').textContent = lbItem.reviewText || '(리뷰 내용 없음)';
+  document.getElementById('lb-prev').style.display = imgs.length > 1 ? 'block' : 'none';
+  document.getElementById('lb-next').style.display = imgs.length > 1 ? 'block' : 'none';
+  const counter = document.getElementById('lb-counter');
+  if (imgs.length > 1) {
+    counter.style.display = 'block';
+    counter.textContent = `${lbIdx + 1} / ${imgs.length}`;
+  } else {
+    counter.style.display = 'none';
+  }
+  document.getElementById('lb-thumbs').innerHTML = imgs.length > 1
+    ? imgs.map((u, i) => `<img src="${esc(u)}" class="${i === lbIdx ? 'active' : ''}" referrerpolicy="no-referrer" onclick="lbIdx=${i};updateLightbox()" alt="">`).join('')
+    : '';
+}
+
+function stepLbImg(delta) {
+  if (!lbItem) return;
+  const n = lbItem.imageUrls.length;
+  if (n <= 1) return;
+  lbIdx = (lbIdx + delta + n) % n;
+  updateLightbox();
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const lbBox = document.getElementById('lb-img-box');
+lbBox.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].clientX;
+}, { passive: true });
+lbBox.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 40) stepLbImg(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') stepLbImg(-1);
+  if (e.key === 'ArrowRight') stepLbImg(1);
+});
+
+init();
+</script>
+</body>
+</html>
