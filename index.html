@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>초이스쥬얼리 · 18K 금반지 중량×호수 실착 도감</title>
+<title>초이스쥬얼리 · 민자반지 실제 착용샷 룩북</title>
 <meta name="description" content="평반지·엥게이지 중량별, 호수별, 색상별 실제 고객 착용샷을 한눈에 비교해 보세요.">
 <style>
   :root {
@@ -104,29 +104,6 @@
     background: var(--ink);
     color: #fff;
     border-color: var(--ink);
-  }
-  .view-switch {
-    display: flex;
-    gap: 4px;
-    background: #f5f5f4;
-    padding: 3px;
-    border-radius: 8px;
-  }
-  .vbtn {
-    background: transparent;
-    border: 0;
-    color: #57534e;
-    border-radius: 6px;
-    padding: 5px 10px;
-    font-size: 12px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
-  }
-  .vbtn.active {
-    background: #fff;
-    color: var(--ink);
-    box-shadow: 0 1px 2px rgba(0,0,0,.08);
   }
 
   .filter-row {
@@ -509,7 +486,7 @@
 
 <header class="hero">
   <div class="brand">CHOICE JEWELRY</div>
-  <h1>18K 금반지 중량 × 호수 실착 도감</h1>
+  <h1>민자반지 실제 착용샷 룩북</h1>
   <div class="sub">디자인·중량·호수대별 실제 고객 착용샷과 리뷰를 한눈에 비교해 보세요</div>
   <div class="note">100% 실제 구매 고객님들의 착용샷입니다 · 조명·손 크기·착용 위치에 따라 굵기 느낌이 다를 수 있습니다</div>
 </header>
@@ -518,10 +495,6 @@
   <div class="controls-inner">
     <div class="top-bar">
       <div class="design-tabs" id="design-tabs"></div>
-      <div class="view-switch">
-        <button class="vbtn active" data-view="grouped" onclick="setView('grouped')">중량별 비교</button>
-        <button class="vbtn" data-view="matrix" onclick="setView('matrix')">중량×호수 표</button>
-      </div>
     </div>
 
     <div class="filter-row">
@@ -626,18 +599,15 @@ async function init() {
 }
 
 function renderDesignTabs() {
-  const counts = { '전체': allItems.length, '평반지': 0, '엥게이지': 0, '기타': 0 };
+  const counts = { '평반지': 0, '엥게이지': 0 };
   allItems.forEach(it => {
     if (it.design === '평반지') counts['평반지']++;
     else if (it.design === '엥게이지') counts['엥게이지']++;
-    else counts['기타']++;
   });
   const tabs = [
     { key: '평반지', label: `평반지 (${counts['평반지']})` },
-    { key: '엥게이지', label: `엥게이지 (${counts['엥게이지']})` },
-    { key: '전체', label: `전체 (${counts['전체']})` },
+    { key: '엥게이지', label: `엥게이지반지 (${counts['엥게이지']})` },
   ];
-  if (counts['기타'] > 0) tabs.push({ key: '기타', label: `기타 (${counts['기타']})` });
   document.getElementById('design-tabs').innerHTML = tabs.map(t =>
     `<button class="dtab ${curDesign === t.key ? 'active' : ''}" onclick="setDesign('${t.key}')">${esc(t.label)}</button>`
   ).join('');
@@ -663,12 +633,6 @@ function renderColorChips() {
 function setDesign(d) {
   curDesign = d;
   renderDesignTabs();
-  render();
-}
-
-function setView(v) {
-  curView = v;
-  document.querySelectorAll('.vbtn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   render();
 }
 
@@ -745,7 +709,7 @@ function render() {
     ? baseList
     : baseList.filter(it => selectedWeights.has(it.weight));
 
-  let desc = `<b>${esc(curDesign)}</b>`;
+  let desc = `<b>${esc(curDesign === '엥게이지' ? '엥게이지반지' : curDesign)}</b>`;
   if (curColor !== 'ALL') desc += ` · <b>${esc(curColor)}</b>`;
   if (curBucket !== 'all') desc += ` · <b>${esc(SIZE_BUCKETS.find(x => x.key === curBucket).label)}</b>`;
   if (selectedWeights.size > 0) desc += ` · <b>${esc([...selectedWeights].join(', '))}</b>`;
@@ -758,11 +722,7 @@ function render() {
     return;
   }
 
-  if (curView === 'matrix') {
-    renderMatrix(container, baseList);
-  } else {
-    renderGrouped(container, filtered);
-  }
+  renderGrouped(container, filtered);
 }
 
 function colorBadgeClass(color) {
