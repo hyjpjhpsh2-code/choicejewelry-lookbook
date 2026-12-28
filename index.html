@@ -59,8 +59,7 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
+    background: #ffffff;
     border-bottom: 1px solid var(--line);
     padding: 10px 14px;
   }
@@ -262,6 +261,8 @@
     flex-direction: column;
     cursor: pointer;
     transition: transform .15s, box-shadow .15s;
+    content-visibility: auto;
+    contain-intrinsic-size: 310px;
   }
   .pcard:hover {
     transform: translateY(-2px);
@@ -618,6 +619,14 @@ function esc(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+function thumbUrl(url, type) {
+  if (!url) return '';
+  if (url.includes('phinf.pstatic.net') && !url.includes('?')) {
+    return url + '?type=' + type;
+  }
+  return url;
+}
+
 async function init() {
   try {
     const res = await fetch('./data.json', { cache: 'no-cache' });
@@ -821,7 +830,7 @@ function renderGrouped(container, items) {
       return `
         <article class="pcard" onclick="openLightbox('${esc(it.id)}')">
           <div class="thumb-wrap">
-            <img src="${esc(firstImg)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(it.productTag)}">
+            <img src="${esc(thumbUrl(firstImg, 'w480'))}" data-orig="${esc(firstImg)}" onerror="this.onerror=null;this.src=this.dataset.orig" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(it.productTag)}">
             <span class="design-badge ${isEng ? 'eng' : ''}">${esc(it.design)}</span>
             ${imgCnt > 1 ? `<span class="photo-badge">+${imgCnt}장</span>` : ''}
             <span class="color-dot ${colorBadgeClass(color)}">${esc(color)}</span>
@@ -868,7 +877,7 @@ function renderMatrix(container, items) {
         html += '<td class="mcell empty-c">-</td>';
       } else {
         const thumbs = cellItems.slice(0, 3).map(it =>
-          `<img src="${esc(it.imageUrls[0])}" loading="lazy" referrerpolicy="no-referrer" alt="">`
+          `<img src="${esc(thumbUrl(it.imageUrls[0], 'f300_300'))}" data-orig="${esc(it.imageUrls[0])}" onerror="this.onerror=null;this.src=this.dataset.orig" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">`
         ).join('');
         html += `
           <td class="mcell" onclick="drillDown('${esc(w)}', '${esc(b.key)}')">
@@ -921,7 +930,7 @@ function updateLightbox() {
     counter.style.display = 'none';
   }
   document.getElementById('lb-thumbs').innerHTML = imgs.length > 1
-    ? imgs.map((u, i) => `<img src="${esc(u)}" class="${i === lbIdx ? 'active' : ''}" referrerpolicy="no-referrer" onclick="lbIdx=${i};updateLightbox()" alt="">`).join('')
+    ? imgs.map((u, i) => `<img src="${esc(thumbUrl(u, 'f300_300'))}" data-orig="${esc(u)}" onerror="this.onerror=null;this.src=this.dataset.orig" class="${i === lbIdx ? 'active' : ''}" decoding="async" referrerpolicy="no-referrer" onclick="lbIdx=${i};updateLightbox()" alt="">`).join('')
     : '';
 }
 
