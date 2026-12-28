@@ -19,6 +19,7 @@
     --flat: #1c1917;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
   body {
     margin: 0;
     background: var(--bg);
@@ -52,6 +53,11 @@
     margin-top: 6px;
     font-size: 12.5px;
     color: var(--muted);
+  }
+  .hero .note {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: #a8a29e;
   }
 
   /* Sticky controls */
@@ -505,6 +511,7 @@
   <div class="brand">CHOICE JEWELRY</div>
   <h1>18K 금반지 중량 × 호수 실착 도감</h1>
   <div class="sub">디자인·중량·호수대별 실제 고객 착용샷과 리뷰를 한눈에 비교해 보세요</div>
+  <div class="note">100% 실제 구매 고객님들의 착용샷입니다 · 조명·손 크기·착용 위치에 따라 굵기 느낌이 다를 수 있습니다</div>
 </header>
 
 <div class="controls">
@@ -545,7 +552,8 @@
 
 <footer>
   <div><b>초이스쥬얼리</b> 실제 구매 고객님들의 소중한 포토리뷰 착용샷 모음입니다.</div>
-  <div>본인 리뷰 사진의 게시 중단을 원하시는 경우 스마트스토어 톡톡으로 말씀해 주시면 즉시 삭제해 드리겠습니다.</div>
+  <div style="margin-top:4px">본 도감의 모든 착용샷 및 후기는 타 쇼핑몰·상업적 목적의 무단 복제, 캡처, 도용을 엄격히 금지하며, 적발 시 관련 법령에 따라 민·형사상 책임을 물을 수 있습니다.</div>
+  <div style="margin-top:4px">본인 리뷰 사진의 게시 중단을 원하시는 경우 스마트스토어 톡톡으로 말씀해 주시면 즉시 삭제해 드리겠습니다.</div>
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
@@ -911,6 +919,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLightbox();
   if (e.key === 'ArrowLeft') stepLbImg(-1);
   if (e.key === 'ArrowRight') stepLbImg(1);
+});
+
+document.addEventListener('contextmenu', e => {
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+});
+document.addEventListener('dragstart', e => {
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
 });
 
 init();
