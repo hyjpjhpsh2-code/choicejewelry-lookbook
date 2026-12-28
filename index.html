@@ -162,26 +162,6 @@
     font-weight: 700;
   }
   .chip:hover { border-color: var(--gold); }
-  .size-input {
-    width: 68px;
-    padding: 5px 8px;
-    border: 1px solid #a8a29e;
-    border-radius: 7px;
-    font-size: 13px;
-    text-align: center;
-    font-family: inherit;
-    background: #fff;
-  }
-  .size-input:focus { outline: none; border-color: var(--gold); }
-  .chk {
-    font-size: 12px;
-    color: #57534e;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
   .btn-reset {
     background: #f5f5f4;
     border: 1px solid #d6d3d1;
@@ -524,7 +504,7 @@
 <header class="hero">
   <div class="brand">CHOICE JEWELRY</div>
   <h1>18K 금반지 중량 × 호수 실착 도감</h1>
-  <div class="sub">원하는 디자인과 내 호수를 입력해 중량별 실제 착용감을 바로 비교해 보세요</div>
+  <div class="sub">디자인·중량·호수대별 실제 고객 착용샷과 리뷰를 한눈에 비교해 보세요</div>
 </header>
 
 <div class="controls">
@@ -538,12 +518,6 @@
     </div>
 
     <div class="filter-row">
-      <div class="fgroup">
-        <span class="flabel">호수 검색</span>
-        <input type="number" inputmode="decimal" step="0.5" min="1" max="35" id="size-input" class="size-input" placeholder="예: 14" oninput="onSizeInput()">
-        <label class="chk"><input type="checkbox" id="size-nearby" checked onchange="render()"> ±1호 포함</label>
-      </div>
-
       <div class="fgroup" id="size-buckets">
         <span class="flabel">호수대</span>
       </div>
@@ -692,7 +666,6 @@ function setView(v) {
 
 function setBucket(b) {
   curBucket = b;
-  if (b !== 'all') document.getElementById('size-input').value = '';
   renderSizeBuckets();
   render();
 }
@@ -700,15 +673,6 @@ function setBucket(b) {
 function setColor(c) {
   curColor = c;
   renderColorChips();
-  render();
-}
-
-function onSizeInput() {
-  const val = document.getElementById('size-input').value.trim();
-  if (val) {
-    curBucket = 'all';
-    renderSizeBuckets();
-  }
   render();
 }
 
@@ -723,8 +687,6 @@ function toggleWeight(w) {
 }
 
 function resetFilters() {
-  document.getElementById('size-input').value = '';
-  document.getElementById('size-nearby').checked = true;
   curBucket = 'all';
   curColor = 'ALL';
   selectedWeights.clear();
@@ -745,16 +707,8 @@ function matchesColor(it) {
 }
 
 function matchesSize(it) {
-  const rawVal = document.getElementById('size-input').value.trim();
-  const nums = it.sizeNums || [];
-  if (rawVal) {
-    const target = parseFloat(rawVal);
-    if (!isNaN(target)) {
-      const tol = document.getElementById('size-nearby').checked ? 1.0 : 0.0;
-      return nums.some(n => Math.abs(n - target) <= tol + 0.001);
-    }
-  }
   if (curBucket !== 'all') {
+    const nums = it.sizeNums || [];
     const b = SIZE_BUCKETS.find(x => x.key === curBucket);
     if (b) return nums.some(n => n >= b.min && n <= b.max);
   }
@@ -783,19 +737,16 @@ function render() {
     ? baseList
     : baseList.filter(it => selectedWeights.has(it.weight));
 
-  const sizeVal = document.getElementById('size-input').value.trim();
-  const nearby = document.getElementById('size-nearby').checked;
   let desc = `<b>${esc(curDesign)}</b>`;
   if (curColor !== 'ALL') desc += ` · <b>${esc(curColor)}</b>`;
-  if (sizeVal) desc += ` · <b>${esc(sizeVal)}호${nearby ? ' (±1호)' : ''}</b>`;
-  else if (curBucket !== 'all') desc += ` · <b>${esc(SIZE_BUCKETS.find(x => x.key === curBucket).label)}</b>`;
+  if (curBucket !== 'all') desc += ` · <b>${esc(SIZE_BUCKETS.find(x => x.key === curBucket).label)}</b>`;
   if (selectedWeights.size > 0) desc += ` · <b>${esc([...selectedWeights].join(', '))}</b>`;
   desc += ` — 총 <b>${filtered.length}건</b>`;
   document.getElementById('summary-text').innerHTML = desc;
 
   const container = document.getElementById('content');
   if (!filtered.length) {
-    container.innerHTML = '<div class="empty">조건에 맞는 착용샷이 없습니다.<br>±1호 포함을 켜거나 호수·색상 필터를 넓혀 보세요.</div>';
+    container.innerHTML = '<div class="empty">조건에 맞는 착용샷이 없습니다.<br>호수대나 색상 필터를 넓혀 보세요.</div>';
     return;
   }
 
@@ -897,7 +848,6 @@ function renderMatrix(container, items) {
 function drillDown(weight, bucketKey) {
   selectedWeights = new Set([weight]);
   curBucket = bucketKey;
-  document.getElementById('size-input').value = '';
   renderSizeBuckets();
   setView('grouped');
 }
